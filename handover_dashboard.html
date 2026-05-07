@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인수인계 프로그램 현황</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #F7F6F3;
+    color: #1a1a1a;
+    padding: 32px 24px 60px;
+    min-height: 100vh;
+  }
+
+  .page-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #9b9b9b;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .page-heading {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #E8E6E1;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .icon-gray { background: #F0EEE9; }
+  .icon-blue { background: #E8F0FD; }
+  .icon-amber { background: #FEF3E2; }
+  .icon-purple { background: #EEF0FE; }
+
+  .card-meta { flex: 1; }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 2px;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: #9b9b9b;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-done { background: #E2F5EC; color: #1A7D4A; }
+  .badge-active { background: #E8F0FD; color: #1A5DC8; }
+  .badge-pending { background: #FEF3E2; color: #A0620A; }
+  .badge-ongoing { background: #EEF0FE; color: #5149B5; }
+
+  .note-box {
+    background: #F7F6F3;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #6b6b6b;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .todo-list {
+    list-style: none;
+  }
+
+  .todo-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #2a2a2a;
+    padding: 7px 0;
+    border-bottom: 1px solid #F0EEE9;
+  }
+
+  .todo-list li:last-child { border-bottom: none; }
+
+  .todo-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #D0CEC9;
+    flex-shrink: 0;
+  }
+
+  .todo-dot.done { background: #3DBE7A; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #E8E6E1;
+    margin: 22px 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b0adaa;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .flow-card {
+    background: #fff;
+    border: 1px solid #E8E6E1;
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+
+  .flow-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #9b9b9b;
+    margin-bottom: 10px;
+  }
+
+  .flow-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .flow-wrap:last-child { margin-bottom: 0; }
+
+  .flow-chip {
+    background: #F7F6F3;
+    border: 1px solid #E8E6E1;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: #2a2a2a;
+    white-space: nowrap;
+  }
+
+  .flow-arrow {
+    font-size: 13px;
+    color: #C9C6C1;
+  }
+</style>
+</head>
+<body>
+
+<p class="page-title">인수인계 현황</p>
+<h1 class="page-heading">프로그램 대시보드</h1>
+
+<p class="section-label">프로그램별 현황 및 할 일</p>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-gray">🎥</div>
+    <div class="card-meta">
+      <p class="card-title">특수어 줌 특강</p>
+      <p class="card-sub">온라인 · 줌</p>
+    </div>
+    <span class="badge badge-done">✓ 종료</span>
+  </div>
+  <div class="note-box">
+    취커 시수 반영 문의 수신 → 금일 기준 14일 이내 반영 예정 안내 완료<br>
+    추후 동일 문의 전화 시 동일하게 안내
+  </div>
+  <ul class="todo-list">
+    <li><span class="todo-dot done"></span>별도 할 일 없음 — 문의 시 동일 안내만 유지</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-blue">🧑‍🤝‍🧑</div>
+    <div class="card-meta">
+      <p class="card-title">퍼스널이미지 전략 과정</p>
+      <p class="card-sub">5/15 (금) · 대면</p>
+    </div>
+    <span class="badge badge-active">모집 중</span>
+  </div>
+  <div class="note-box">강사 섭외 완료 · 계획안 업로드 완료 · 비교과 업로드 완료</div>
+  <ul class="todo-list">
+    <li><span class="todo-dot"></span>학습자 문자 안내</li>
+    <li><span class="todo-dot"></span>출석부 작성</li>
+    <li><span class="todo-dot"></span>당일 현장 운영 및 출석부 서명 받기</li>
+    <li><span class="todo-dot"></span>결과보고 작성</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-amber">▶️</div>
+    <div class="card-meta">
+      <p class="card-title">포트폴리오 실전특강</p>
+      <p class="card-sub">5/27 (화) · VOD · 강사 섭외 완료(개인 강사)</p>
+    </div>
+    <span class="badge badge-pending">준비 중</span>
+  </div>
+  <ul class="todo-list">
+    <li><span class="todo-dot"></span>포스터 제작</li>
+    <li><span class="todo-dot"></span>비교과 업로드</li>
+    <li><span class="todo-dot"></span>학습자 모집</li>
+    <li><span class="todo-dot"></span>VOD LMS 신청</li>
+    <li><span class="todo-dot"></span>VOD 영상 검수</li>
+    <li><span class="todo-dot"></span>VOD 업로드</li>
+    <li><span class="todo-dot"></span>D-1 학습자 VOD 수락 알림 발송</li>
+    <li><span class="todo-dot"></span>수료율 체크</li>
+    <li><span class="todo-dot"></span>결과보고 작성</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-purple">💬</div>
+    <div class="card-meta">
+      <p class="card-title">학생 오픈채팅방 배분</p>
+      <p class="card-sub">카카오톡 채널 → 전공별 상담사 오픈채팅 연결</p>
+    </div>
+    <span class="badge badge-ongoing">상시</span>
+  </div>
+  <div class="note-box">
+    카카오톡 채널로 문의 온 학생 → 전공에 맞는 각 상담사 오픈채팅방 링크 공유
+  </div>
+</div>
+
+<hr class="divider">
+
+<p class="section-label">교육 운영 표준 플로우</p>
+
+<div class="flow-card">
+  <p class="flow-label">대면 과정</p>
+  <div class="flow-wrap">
+    <span class="flow-chip">강사 섭외</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">계획안 업로드</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">비교과 업로드</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">학습자 모집</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">문자 안내</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">출석부 작성</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">현장 운영 + 서명</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">결과보고</span>
+  </div>
+
+  <p class="flow-label">VOD 과정</p>
+  <div class="flow-wrap">
+    <span class="flow-chip">강사 섭외</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">계획안 업로드</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">포스터 제작</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">비교과 업로드</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">학습자 모집</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">LMS 신청</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">영상 검수</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">VOD 업로드</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">D-1 알림 발송</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">수료율 체크</span><span class="flow-arrow">→</span>
+    <span class="flow-chip">결과보고</span>
+  </div>
+</div>
+
+</body>
+</html>
